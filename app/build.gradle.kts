@@ -19,7 +19,7 @@ android {
         buildConfigField(
             "String",
             "CATALOG_URL",
-            "\"https://raw.githubusercontent.com/sorenco360-svg/AssignmentsHub/main/catalog/catalog.json\""
+            "\"https://raw.githubusercontent.com/sorenco360-svg/AssignmentsHub/claude/practical-dirac-m0436m/catalog/catalog.json\""
         )
     }
 
