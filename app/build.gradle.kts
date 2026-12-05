@@ -15,12 +15,11 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        // Where the app loads its list of assignments from. Change to your own host.
-        buildConfigField(
-            "String",
-            "CATALOG_URL",
-            "\"https://raw.githubusercontent.com/sorenco360-svg/AssignmentsHub/claude/practical-dirac-m0436m/catalog/catalog.json\""
-        )
+        // Web client ID of your Google Cloud / Firebase project (OAuth client type "Web application").
+        // Put it in gradle.properties as GOOGLE_WEB_CLIENT_ID=xxxx.apps.googleusercontent.com
+        // Left empty, the app skips Google sign-in and runs in demo mode.
+        val webClientId = (project.findProperty("GOOGLE_WEB_CLIENT_ID") as String?) ?: ""
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$webClientId\"")
     }
 
     buildTypes {
@@ -46,11 +45,14 @@ dependencies {
     implementation(composeBom)
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-compose:1.9.3")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+    implementation("androidx.navigation:navigation-compose:2.8.5")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
